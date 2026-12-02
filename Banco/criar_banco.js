@@ -146,8 +146,8 @@ db.sessao.createIndex({ "consumo.codigo": 1 });
 db.sessao.createIndex({ "pagamento.data": -1 });
 
 db.funcionario.insertMany([
-    { codigo: NumberLong(1), nome: "Administrador", login: "admin", senha: "admin" },
-    { codigo: NumberLong(2), nome: "Atendente", login: "atendente", senha: "1234" }
+    { codigo: NumberLong("1"), nome: "Administrador", login: "admin", senha: "admin" },
+    { codigo: NumberLong("2"), nome: "Atendente", login: "atendente", senha: "1234" }
 ]);
 
 db.cliente.insertMany([
@@ -157,25 +157,25 @@ db.cliente.insertMany([
 ]);
 
 db.computador.insertMany([
-    { codigo: NumberLong(1), processador: "Ryzen 5 5600", placa_de_video: "RTX 3060", memoria_ram: NumberInt(16), status: NumberInt(0), valor_hora: NumberDecimal("6.00"), valor_corujao: NumberDecimal("30.00") },
-    { codigo: NumberLong(2), processador: "Ryzen 5 5600", placa_de_video: "RTX 3060", memoria_ram: NumberInt(16), status: NumberInt(0), valor_hora: NumberDecimal("6.00"), valor_corujao: NumberDecimal("30.00") },
-    { codigo: NumberLong(3), processador: "Core i7 12700", placa_de_video: "RTX 4070", memoria_ram: NumberInt(32), status: NumberInt(0), valor_hora: NumberDecimal("9.00"), valor_corujao: NumberDecimal("45.00") },
-    { codigo: NumberLong(4), processador: "Core i3 10100", placa_de_video: "GTX 1650", memoria_ram: NumberInt(8), status: NumberInt(2), valor_hora: NumberDecimal("4.00"), valor_corujao: NumberDecimal("20.00") }
+    { codigo: NumberLong("1"), processador: "Ryzen 5 5600", placa_de_video: "RTX 3060", memoria_ram: NumberInt(16), status: NumberInt(0), valor_hora: NumberDecimal("6.00"), valor_corujao: NumberDecimal("30.00") },
+    { codigo: NumberLong("2"), processador: "Ryzen 5 5600", placa_de_video: "RTX 3060", memoria_ram: NumberInt(16), status: NumberInt(0), valor_hora: NumberDecimal("6.00"), valor_corujao: NumberDecimal("30.00") },
+    { codigo: NumberLong("3"), processador: "Core i7 12700", placa_de_video: "RTX 4070", memoria_ram: NumberInt(32), status: NumberInt(0), valor_hora: NumberDecimal("9.00"), valor_corujao: NumberDecimal("45.00") },
+    { codigo: NumberLong("4"), processador: "Core i3 10100", placa_de_video: "GTX 1650", memoria_ram: NumberInt(8), status: NumberInt(2), valor_hora: NumberDecimal("4.00"), valor_corujao: NumberDecimal("20.00") }
 ]);
 
 db.produto.insertMany([
-    { codigo: NumberLong(1), nome: "Refrigerante Lata", categoria: NumberInt(0), preco: NumberDecimal("6.00"), estoque: NumberInt(30) },
-    { codigo: NumberLong(2), nome: "Energetico", categoria: NumberInt(0), preco: NumberDecimal("12.00"), estoque: NumberInt(15) },
-    { codigo: NumberLong(3), nome: "Salgadinho", categoria: NumberInt(1), preco: NumberDecimal("8.50"), estoque: NumberInt(20) },
-    { codigo: NumberLong(4), nome: "Chocolate", categoria: NumberInt(2), preco: NumberDecimal("5.00"), estoque: NumberInt(3) },
-    { codigo: NumberLong(5), nome: "Fone de Ouvido", categoria: NumberInt(3), preco: NumberDecimal("35.00"), estoque: NumberInt(4) }
+    { codigo: NumberLong("1"), nome: "Refrigerante Lata", categoria: NumberInt(0), preco: NumberDecimal("6.00"), estoque: NumberInt(30) },
+    { codigo: NumberLong("2"), nome: "Energetico", categoria: NumberInt(0), preco: NumberDecimal("12.00"), estoque: NumberInt(15) },
+    { codigo: NumberLong("3"), nome: "Salgadinho", categoria: NumberInt(1), preco: NumberDecimal("8.50"), estoque: NumberInt(20) },
+    { codigo: NumberLong("4"), nome: "Chocolate", categoria: NumberInt(2), preco: NumberDecimal("5.00"), estoque: NumberInt(3) },
+    { codigo: NumberLong("5"), nome: "Fone de Ouvido", categoria: NumberInt(3), preco: NumberDecimal("35.00"), estoque: NumberInt(4) }
 ]);
 
 db.aquisicao.insertMany([
-    { codigo: NumberLong(1), data: new Date("2026-02-10T10:00:00Z"), valor: NumberDecimal("4500.00"), fornecedor: "Kabum", nota_fiscal: NumberLong(10001), codigo_computador: NumberLong(1) },
-    { codigo: NumberLong(2), data: new Date("2026-02-10T10:00:00Z"), valor: NumberDecimal("4500.00"), fornecedor: "Kabum", nota_fiscal: NumberLong(10002), codigo_computador: NumberLong(2) },
-    { codigo: NumberLong(3), data: new Date("2026-03-05T14:30:00Z"), valor: NumberDecimal("8200.00"), fornecedor: "Pichau", nota_fiscal: NumberLong(20010), codigo_computador: NumberLong(3) },
-    { codigo: NumberLong(4), data: new Date("2026-01-20T09:00:00Z"), valor: NumberDecimal("2300.00"), fornecedor: "Terabyte", nota_fiscal: NumberLong(30500), codigo_computador: NumberLong(4) }
+    { codigo: NumberLong("1"), data: new Date("2026-02-10T10:00:00Z"), valor: NumberDecimal("4500.00"), fornecedor: "Kabum", nota_fiscal: NumberLong("10001"), codigo_computador: NumberLong("1") },
+    { codigo: NumberLong("2"), data: new Date("2026-02-10T10:00:00Z"), valor: NumberDecimal("4500.00"), fornecedor: "Kabum", nota_fiscal: NumberLong("10002"), codigo_computador: NumberLong("2") },
+    { codigo: NumberLong("3"), data: new Date("2026-03-05T14:30:00Z"), valor: NumberDecimal("8200.00"), fornecedor: "Pichau", nota_fiscal: NumberLong("20010"), codigo_computador: NumberLong("3") },
+    { codigo: NumberLong("4"), data: new Date("2026-01-20T09:00:00Z"), valor: NumberDecimal("2300.00"), fornecedor: "Terabyte", nota_fiscal: NumberLong("30500"), codigo_computador: NumberLong("4") }
 ]);
 
 var ontem = new Date();
@@ -188,47 +188,47 @@ function horas(data, h) {
 
 db.sessao.insertMany([
     {
-        codigo: NumberLong(1),
+        codigo: NumberLong("1"),
         hora_inicio: ontem,
         hora_fim: horas(ontem, 2),
         cpf_cliente: NumberLong("12345678901"),
-        codigo_computador: NumberLong(1),
+        codigo_computador: NumberLong("1"),
         consumo: [
-            { codigo: NumberLong(1), codigo_produto: NumberLong(1), nome_produto: "Refrigerante Lata", preco: NumberDecimal("6.00"), quantidade: NumberInt(2), data: horas(ontem, 0.5) },
-            { codigo: NumberLong(2), codigo_produto: NumberLong(3), nome_produto: "Salgadinho", preco: NumberDecimal("8.50"), quantidade: NumberInt(1), data: horas(ontem, 1) }
+            { codigo: NumberLong("1"), codigo_produto: NumberLong("1"), nome_produto: "Refrigerante Lata", preco: NumberDecimal("6.00"), quantidade: NumberInt(2), data: horas(ontem, 0.5) },
+            { codigo: NumberLong("2"), codigo_produto: NumberLong("3"), nome_produto: "Salgadinho", preco: NumberDecimal("8.50"), quantidade: NumberInt(1), data: horas(ontem, 1) }
         ],
-        pagamento: { codigo: NumberLong(1), data: horas(ontem, 2), valor: NumberDecimal("32.50"), forma_de_pagamento: NumberInt(1) }
+        pagamento: { codigo: NumberLong("1"), data: horas(ontem, 2), valor: NumberDecimal("32.50"), forma_de_pagamento: NumberInt(1) }
     },
     {
-        codigo: NumberLong(2),
+        codigo: NumberLong("2"),
         hora_inicio: horas(ontem, 1),
         hora_fim: horas(ontem, 4),
         cpf_cliente: NumberLong("23456789012"),
-        codigo_computador: NumberLong(3),
+        codigo_computador: NumberLong("3"),
         consumo: [
-            { codigo: NumberLong(3), codigo_produto: NumberLong(2), nome_produto: "Energetico", preco: NumberDecimal("12.00"), quantidade: NumberInt(1), data: horas(ontem, 2) }
+            { codigo: NumberLong("3"), codigo_produto: NumberLong("2"), nome_produto: "Energetico", preco: NumberDecimal("12.00"), quantidade: NumberInt(1), data: horas(ontem, 2) }
         ],
-        pagamento: { codigo: NumberLong(2), data: horas(ontem, 4), valor: NumberDecimal("39.00"), forma_de_pagamento: NumberInt(3) }
+        pagamento: { codigo: NumberLong("2"), data: horas(ontem, 4), valor: NumberDecimal("39.00"), forma_de_pagamento: NumberInt(3) }
     },
     {
-        codigo: NumberLong(3),
+        codigo: NumberLong("3"),
         hora_inicio: horas(ontem, 3),
         hora_fim: horas(ontem, 4),
         cpf_cliente: null,
-        codigo_computador: NumberLong(2),
+        codigo_computador: NumberLong("2"),
         consumo: [],
-        pagamento: { codigo: NumberLong(3), data: horas(ontem, 4), valor: NumberDecimal("6.00"), forma_de_pagamento: NumberInt(0) }
+        pagamento: { codigo: NumberLong("3"), data: horas(ontem, 4), valor: NumberDecimal("6.00"), forma_de_pagamento: NumberInt(0) }
     }
 ]);
 
 db.contadores.insertMany([
-    { _id: "computador", valor: NumberLong(4) },
-    { _id: "funcionario", valor: NumberLong(2) },
-    { _id: "produto", valor: NumberLong(5) },
-    { _id: "aquisicao", valor: NumberLong(4) },
-    { _id: "sessao", valor: NumberLong(3) },
-    { _id: "consumo", valor: NumberLong(3) },
-    { _id: "pagamento", valor: NumberLong(3) }
+    { _id: "computador", valor: NumberLong("4") },
+    { _id: "funcionario", valor: NumberLong("2") },
+    { _id: "produto", valor: NumberLong("5") },
+    { _id: "aquisicao", valor: NumberLong("4") },
+    { _id: "sessao", valor: NumberLong("3") },
+    { _id: "consumo", valor: NumberLong("3") },
+    { _id: "pagamento", valor: NumberLong("3") }
 ]);
 
 print("Banco lanhouse criado com sucesso.");
