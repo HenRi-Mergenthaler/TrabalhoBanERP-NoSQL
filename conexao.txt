@@ -1,0 +1,3 @@
+# ATENCAO: credencial TEMPORARIA, publicada so para a professora e a equipe testarem sem configurar nada.
+# Este usuario/senha sera excluido do MongoDB Atlas depois da avaliacao. Para usar o seu proprio cluster, troque a linha abaixo.
+mongodb+srv://henrigabriel592_db_user:TfFcWdbaTLEmvu8N@cluster0.eewkmck.mongodb.net/lanhouse?retryWrites=true&w=majority&appName=Cluster0

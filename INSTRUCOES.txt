@@ -2,6 +2,17 @@ LANHOUSE M - FASE 2 (MONGODB)
 Instrucoes para criar o banco, compilar e executar a aplicacao
 ==============================================================
 
+0. TESTE RAPIDO (SEM CONFIGURAR NADA)
+-------------------------------------
+O conexao.txt ja vem com a connection string de um cluster de teste no MongoDB Atlas,
+com os dados de exemplo carregados. Basta compilar e executar (passo 5) e entrar com
+admin / admin.
+
+ATENCAO: essa credencial e TEMPORARIA, publicada so para os testes da avaliacao.
+O usuario e a senha serao excluidos do Atlas depois. Para usar o seu proprio banco,
+siga os passos 2 a 4 e troque a linha do conexao.txt.
+
+
 1. REQUISITOS
 -------------
 - Windows 10 ou 11
@@ -48,8 +59,7 @@ Usuarios para entrar no sistema (criados pelo script):
 2) Abra o conexao.txt e troque a linha de exemplo pela sua connection string
    (com /lanhouse no final, como no passo 2).
 
-O conexao.txt esta no .gitignore para a senha nao ir para o GitHub.
-Ele e copiado automaticamente para a pasta do executavel ao compilar.
+O conexao.txt e copiado automaticamente para a pasta do executavel ao compilar.
 
 Opcional: em vez do arquivo, da para usar a variavel de ambiente LANHOUSE_MONGODB
 com a connection string. Se ela existir, ela tem prioridade sobre o arquivo.

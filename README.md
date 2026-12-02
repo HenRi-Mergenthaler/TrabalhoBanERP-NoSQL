@@ -12,6 +12,12 @@ Na Fase 1 o sistema usava PostgreSQL (Supabase). Nesta Fase 2 o banco foi substi
 | (b) Script de criação do banco | [`Banco/criar_banco.js`](Banco/criar_banco.js) |
 | (c) Instruções de compilação e execução | [`INSTRUCOES.txt`](INSTRUCOES.txt) |
 
+## Testar rápido
+
+O arquivo [`conexao.txt`](conexao.txt) já vem com a connection string de um cluster de teste no MongoDB Atlas, com os dados de exemplo carregados. É só abrir o `TrabalhoBan.sln`, apertar F5 e entrar com **admin / admin**.
+
+> **Atenção:** essa credencial é **temporária** e foi publicada só para facilitar os testes da avaliação. O usuário e a senha serão excluídos do Atlas depois. Para usar o seu próprio banco, siga o [`INSTRUCOES.txt`](INSTRUCOES.txt).
+
 ## Funcionalidades
 
 - Login de funcionários
