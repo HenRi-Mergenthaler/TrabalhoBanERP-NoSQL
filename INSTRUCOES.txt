@@ -1,0 +1,82 @@
+LANHOUSE M - FASE 2 (MONGODB)
+Instrucoes para criar o banco, compilar e executar a aplicacao
+==============================================================
+
+1. REQUISITOS
+-------------
+- Windows 10 ou 11
+- .NET 8 SDK (https://dotnet.microsoft.com/download/dotnet/8.0)
+  ou Visual Studio 2022 com a carga de trabalho "Desenvolvimento para desktop com .NET"
+- Uma conta no MongoDB Atlas (https://www.mongodb.com/cloud/atlas), plano gratuito M0
+- mongosh (MongoDB Shell) ou MongoDB Compass, para rodar o script do banco
+  (https://www.mongodb.com/try/download/shell)
+
+
+2. CRIAR O CLUSTER NO MONGODB ATLAS
+-----------------------------------
+1) Entre no Atlas e crie um cluster gratuito (M0).
+2) Em "Database Access", crie um usuario com senha (permissao "Read and write to any database").
+3) Em "Network Access", libere o seu IP (ou 0.0.0.0/0 para testes).
+4) Em "Connect" > "Drivers", copie a connection string. Ela tem este formato:
+   mongodb+srv://USUARIO:SENHA@cluster0.xxxxx.mongodb.net/
+5) Coloque o nome do banco "lanhouse" depois da barra:
+   mongodb+srv://USUARIO:SENHA@cluster0.xxxxx.mongodb.net/lanhouse
+
+
+3. CRIAR O BANCO (COLECOES, VALIDACOES, INDICES E DADOS DE EXEMPLO)
+-------------------------------------------------------------------
+O script fica em Banco\criar_banco.js.
+ATENCAO: o script apaga e recria as colecoes do banco "lanhouse".
+
+Pelo mongosh, na pasta do projeto:
+
+   mongosh "mongodb+srv://USUARIO:SENHA@cluster0.xxxxx.mongodb.net/" --file Banco\criar_banco.js
+
+Pelo MongoDB Compass: conecte no cluster, abra o painel "MONGOSH" (embaixo),
+cole o conteudo de Banco\criar_banco.js e aperte Enter.
+
+No final deve aparecer: "Banco lanhouse criado com sucesso."
+
+Usuarios para entrar no sistema (criados pelo script):
+   login: admin       senha: admin
+   login: atendente   senha: 1234
+
+
+4. CONFIGURAR A CONEXAO DA APLICACAO
+------------------------------------
+1) Na pasta do projeto, copie o arquivo conexao.exemplo.txt para conexao.txt.
+2) Abra o conexao.txt e troque a linha de exemplo pela sua connection string
+   (com /lanhouse no final, como no passo 2).
+
+O conexao.txt esta no .gitignore para a senha nao ir para o GitHub.
+Ele e copiado automaticamente para a pasta do executavel ao compilar.
+
+Opcional: em vez do arquivo, da para usar a variavel de ambiente LANHOUSE_MONGODB
+com a connection string. Se ela existir, ela tem prioridade sobre o arquivo.
+
+
+5. COMPILAR E EXECUTAR
+----------------------
+Pelo Visual Studio:
+   1) Abra TrabalhoBan.sln
+   2) Espere restaurar os pacotes NuGet (MongoDB.Driver)
+   3) Aperte F5
+
+Pelo terminal (PowerShell), na pasta do projeto:
+   dotnet restore
+   dotnet build -c Release
+   dotnet run
+
+O executavel fica em:
+   bin\Release\net8.0-windows\TrabalhoBan.exe
+(o conexao.txt precisa estar na mesma pasta do .exe)
+
+
+6. PROBLEMAS COMUNS
+-------------------
+- "Arquivo conexao.txt nao encontrado": faca o passo 4 e compile de novo.
+- Demora e depois da erro de timeout ao entrar: o seu IP nao esta liberado
+  em "Network Access" no Atlas, ou a senha da connection string esta errada.
+- "Usuario ou senha invalidos": rode o script do passo 3 para criar os usuarios.
+- "Document failed validation": algum valor nao respeita as regras do
+  $jsonSchema definidas no criar_banco.js (ex.: senha com menos de 4 letras).

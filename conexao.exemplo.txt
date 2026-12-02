@@ -1,0 +1,3 @@
+# Cole na linha de baixo a connection string do MongoDB Atlas e salve este arquivo como conexao.txt
+# Exemplo (troque usuario, senha e o endereco do cluster):
+mongodb+srv://usuario:senha@cluster0.xxxxx.mongodb.net/lanhouse?retryWrites=true&w=majority
