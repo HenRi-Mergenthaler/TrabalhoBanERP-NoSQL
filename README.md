@@ -1,5 +1,6 @@
 # LanHouse M - Fase 2 (MongoDB)
 
+Video mostrando as mudanças: https://youtu.be/Ogr45ddMqlg
 Sistema pra gerenciar uma lan house, feito em C# com Windows Forms (.NET 8).
 
 Na fase 1 a gente usava PostgreSQL no Supabase. Nessa fase 2 trocamos o banco pelo MongoDB Atlas e reescrevemos todas as consultas usando o MongoDB.Driver.
