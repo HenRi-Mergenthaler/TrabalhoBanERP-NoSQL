@@ -18,7 +18,7 @@ O `conexao.txt` ja vem com a conexao do nosso cluster de teste no Atlas, com uns
 - usuario: `admin`
 - senha: `admin`
 
-Ou baixar o zip do executavel na aba Releases, extrair e abrir o `TrabalhoBan.exe` (o Windows pode dar aviso de seguranca, so clicar em "Mais informacoes" e "Executar assim mesmo").
+Ou baixar o zip do executavel na aba Releases, extrair e abrir o `TrabalhoBan.exe` (o Windows pode dar aviso de seguranca, so clicar em "Mais informacoes" e "Executar assim mesmo"). Pra rodar o exe precisa ter o .NET 8 Desktop Runtime instalado.
 
 Obs: essa senha do banco e temporaria, deixamos ela aqui so pra facilitar a avaliacao. Depois ela vai ser excluida do Atlas. Pra usar outro banco e so seguir o `INSTRUCOES.txt` e trocar a linha do `conexao.txt`.
 
