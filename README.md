@@ -1,47 +1,45 @@
-# LanHouse M - Fase 2 (NoSQL / MongoDB)
+# LanHouse M - Fase 2 (MongoDB)
 
-Sistema desktop de gerenciamento de lan house feito em **C# com Windows Forms (.NET 8)**.
+Sistema pra gerenciar uma lan house, feito em C# com Windows Forms (.NET 8).
 
-Na Fase 1 o sistema usava PostgreSQL (Supabase). Nesta Fase 2 o banco foi substituído pelo **MongoDB Atlas**, e todas as consultas da aplicação foram reescritas para o MongoDB usando o driver oficial `MongoDB.Driver`.
+Na fase 1 a gente usava PostgreSQL no Supabase. Nessa fase 2 trocamos o banco pelo MongoDB Atlas e reescrevemos todas as consultas usando o MongoDB.Driver.
 
-## Entregáveis
+## O que tem no repositorio
 
-| Item | Onde está |
-|---|---|
-| (a) Código-fonte da aplicação | este repositório (`TrabalhoBan.sln`) |
-| (b) Script de criação do banco | [`Banco/criar_banco.js`](Banco/criar_banco.js) |
-| (c) Instruções de compilação e execução | [`INSTRUCOES.txt`](INSTRUCOES.txt) |
+- Codigo fonte: `TrabalhoBan.sln` e as pastas do projeto
+- Script do banco: `Banco/criar_banco.js`
+- Como compilar e rodar: `INSTRUCOES.txt`
+- Executavel pronto: na aba **Releases** do GitHub (LanHouseERPNoSQL.zip)
 
-## Testar rápido
+## Pra testar
 
-O arquivo [`conexao.txt`](conexao.txt) já vem com a connection string de um cluster de teste no MongoDB Atlas, com os dados de exemplo carregados. É só abrir o `TrabalhoBan.sln`, apertar F5 e entrar com **admin / admin**.
+O `conexao.txt` ja vem com a conexao do nosso cluster de teste no Atlas, com uns dados de exemplo. So abrir o `TrabalhoBan.sln`, dar F5 e entrar com:
 
-> **Atenção:** essa credencial é **temporária** e foi publicada só para facilitar os testes da avaliação. O usuário e a senha serão excluídos do Atlas depois. Para usar o seu próprio banco, siga o [`INSTRUCOES.txt`](INSTRUCOES.txt).
+- usuario: `admin`
+- senha: `admin`
+
+Ou baixar o zip do executavel na aba Releases, extrair e abrir o `TrabalhoBan.exe` (o Windows pode dar aviso de seguranca, so clicar em "Mais informacoes" e "Executar assim mesmo").
+
+Obs: essa senha do banco e temporaria, deixamos ela aqui so pra facilitar a avaliacao. Depois ela vai ser excluida do Atlas. Pra usar outro banco e so seguir o `INSTRUCOES.txt` e trocar a linha do `conexao.txt`.
 
 ## Funcionalidades
 
-- Login de funcionários
-- Dashboard com computadores livres, sessões abertas, faturamento do dia e estoque baixo
-- Sessões: iniciar sessão em um computador, adicionar consumo, encerrar e receber o pagamento
-- Cadastro de computadores (com a compra/aquisição), clientes, funcionários e produtos
-- Reposição de estoque e colocação de computadores em manutenção
-- Relatórios: pagamentos, faturamento por forma de pagamento, produtos mais vendidos, uso dos computadores e clientes que mais gastaram
+- Login dos funcionarios
+- Dashboard (pcs livres, sessoes abertas, faturamento do dia, produtos com estoque baixo)
+- Sessoes: iniciar sessao num pc, adicionar consumo, encerrar e receber o pagamento
+- Cadastro de computadores (junto com a compra), clientes, funcionarios e produtos
+- Repor estoque e colocar pc em manutencao
+- Relatorios: pagamentos, faturamento por forma de pagamento, produtos mais vendidos, uso dos computadores e clientes que mais gastaram
 
-## Modelo NoSQL
+## Como ficou o banco
 
-Banco `lanhouse` com as coleções:
+Banco `lanhouse`, com essas colecoes:
 
-| Coleção | Origem na Fase 1 | Observação |
-|---|---|---|
-| `computador` | tabela `computador` | |
-| `cliente` | tabela `cliente` | `cpf` com índice único |
-| `funcionario` | tabela `funcionario` | `login` com índice único |
-| `produto` | tabela `produto` | |
-| `aquisicao` | tabela `aquisicao` | referencia `computador.codigo` |
-| `sessao` | tabelas `sessao` + `consumo` + `pagamento` | consumo e pagamento ficam **embutidos** no documento da sessão |
-| `contadores` | sequências (identity) | gera os códigos numéricos (`codigo`) |
+- `computador`, `cliente`, `funcionario`, `produto` e `aquisicao`: mesma coisa das tabelas da fase 1
+- `sessao`: juntamos as tabelas sessao, consumo e pagamento num documento so. O consumo virou uma lista dentro da sessao e o pagamento um objeto dentro dela
+- `contadores`: usado pra gerar os codigos (no Postgres era o identity)
 
-Exemplo de documento da coleção `sessao`:
+Exemplo de uma sessao:
 
 ```json
 {
@@ -57,9 +55,9 @@ Exemplo de documento da coleção `sessao`:
 }
 ```
 
-O consumo e o pagamento só existem dentro de uma sessão e são sempre lidos junto com ela, por isso foram embutidos. Os itens de consumo guardam o nome e o preço do produto no momento da venda, então o histórico não muda se o preço do produto mudar depois.
+Escolhemos colocar o consumo e o pagamento dentro da sessao porque eles so existem junto com ela e a gente sempre busca tudo junto, assim nao precisa de join. O item de consumo guarda o nome e o preco do produto na hora da venda, entao se o preco mudar depois o historico continua certo.
 
-As regras que no PostgreSQL ficavam nas chaves estrangeiras (não apagar produto já consumido, cliente com sessões etc.) agora são verificadas na aplicação. A estrutura dos documentos é validada pelo `$jsonSchema` de cada coleção.
+Como o Mongo nao tem chave estrangeira, as regras tipo "nao deixar apagar produto que ja foi vendido" ou "cliente que ja tem sessao" ficaram no codigo. E cada colecao tem um `$jsonSchema` pra validar os campos.
 
 ## Tecnologias
 
